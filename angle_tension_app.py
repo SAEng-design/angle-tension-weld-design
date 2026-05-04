@@ -24,11 +24,17 @@ def load_sections():
         eq = pd.read_csv("equal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
         uq = pd.read_csv("unequal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
 
-    # Strip any invisible spaces or characters from column names
     eq.columns = eq.columns.str.strip()
     uq.columns = uq.columns.str.strip()
 
     return eq, uq
+
+eq_df, uq_df = load_sections()
+
+# --- TEMPORARY DEBUG --- remove after fix
+st.write("Equal angles columns:", eq_df.columns.tolist())
+st.write("First row:", eq_df.iloc[0].tolist())
+st.stop()
 
 # --- Sidebar ---
 st.sidebar.header("Section")
