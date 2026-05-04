@@ -18,23 +18,26 @@ def load_sections():
     local_path = r"W:\Central Information\DESIGN\VIKO Design Tool\Angles Tension Design"
 
     if os.path.exists(local_path):
-        eq = pd.read_csv(local_path + r"\equal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
-        uq = pd.read_csv(local_path + r"\unequal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
+        eq = pd.read_csv(local_path + r"\equal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig", dtype=str)
+        uq = pd.read_csv(local_path + r"\unequal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig", dtype=str)
     else:
-        eq = pd.read_csv("equal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
-        uq = pd.read_csv("unequal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
+        eq = pd.read_csv("equal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig", dtype=str)
+        uq = pd.read_csv("unequal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig", dtype=str)
 
     eq.columns = eq.columns.str.strip()
     uq.columns = uq.columns.str.strip()
+
+    # Convert all columns except designation to numeric
+    for df in [eq, uq]:
+        for col in df.columns:
+            if col != "designation":
+                df[col] = pd.to_numeric(df[col].str.replace(",", "."), errors="coerce")
 
     return eq, uq
 
 eq_df, uq_df = load_sections()
 
-# --- TEMPORARY DEBUG --- remove after fix
-st.write("Equal angles columns:", eq_df.columns.tolist())
-st.write("First row:", eq_df.iloc[0].tolist())
-st.stop()
+
 
 # --- Sidebar ---
 st.sidebar.header("Section")
