@@ -15,17 +15,18 @@ st.caption("Per SANS 10162-1 | Cl. 12.3.3 & Cl. 13.2 | Equal and Unequal Leg Ang
 def load_sections():
     import os
 
-    # Check if running locally on the office network
     local_path = r"W:\Central Information\DESIGN\VIKO Design Tool\Angles Tension Design"
 
     if os.path.exists(local_path):
-        # Running locally — use server path
         eq = pd.read_csv(local_path + r"\equal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
         uq = pd.read_csv(local_path + r"\unequal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
     else:
-        # Running on Streamlit Cloud — use files from GitHub repo
         eq = pd.read_csv("equal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
         uq = pd.read_csv("unequal_angles.csv", sep=";", decimal=",", encoding="utf-8-sig")
+
+    # Strip any invisible spaces or characters from column names
+    eq.columns = eq.columns.str.strip()
+    uq.columns = uq.columns.str.strip()
 
     return eq, uq
 
